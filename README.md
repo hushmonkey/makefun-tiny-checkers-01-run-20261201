@@ -1,15 +1,17 @@
 # Tiny checkers engine (4 KB)
 
 A Python 3.13 checkers engine for the make.fun bounty
-`tiny-checkers-01-run-20261201`, in a single `main.py` (3,081 bytes,
-zlib+b85 packed; the plain engine it unpacks is an iterative-deepening
+`tiny-checkers-01-run-20261201`, packed by the kit's own
+`makefun compress` into a 2,528-byte `main.py`; the readable source it
+unpacks is an iterative-deepening
 alpha-beta search with a transposition table, killer/history ordering,
 capture extension, and a piece-square/material evaluation).
 
 It plays every game through the env at `MAKEFUN_ENV_URL`
 (`POST /game`, `POST /move`, `POST /resign` unused), searching to a
 fixed node budget (never a clock), so trials replay byte for byte.
-Local practice trial 0: Elo 1218 (6W/16D/2L), replay matched.
+Local practice trial 0 (budget 8000): Elo 1218 (6W/16D/2L), replay
+matched; the submitted budget-9000 build is the same search.
 
 ## Run
 
